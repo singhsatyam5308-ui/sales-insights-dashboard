@@ -35,7 +35,7 @@ def run(sql, country="All"):
 
 
 st.title("Online Retail Sales Insights")
-st.caption("Real transactions of a UK online retailer, 1 Dec 2010 to 9 Dec 2011. "
+st.caption("Real transactions of a india online retailer, 1 Dec 2010 to 9 Dec 2011. "
            f"{raw_rows:,} raw rows, {removed:,} removed (duplicates, fees, zero price).")
 
 names = run("SELECT DISTINCT country FROM sales ORDER BY country").country.tolist()
@@ -43,7 +43,7 @@ country = st.sidebar.selectbox("Country", ["All"] + names)
 
 k = run(q.KPIS, country).iloc[0]
 cols = st.columns(4)
-cols[0].metric("Net revenue", f"£{k.revenue:,.0f}")
+cols[0].metric("Net revenue", f"₹{k.revenue:,.0f}")
 cols[1].metric("Orders", f"{int(k.orders):,}")
 cols[2].metric("Known customers", f"{int(k.customers):,}")
 cols[3].metric("Value cancelled", f"{k.cancelled_pct or 0:.1f}%")
@@ -60,7 +60,7 @@ if len(groups) == 5:
 full = monthly[monthly.month != "2011-12"]  # December 2011 is incomplete
 if len(full):
     best = full.loc[full.revenue.idxmax()]
-    st.markdown(f"- Best full month was **{best.month}** at **£{best.revenue:,.0f}**, "
+    st.markdown(f"- Best full month was **{best.month}** at **₹{best.revenue:,.0f}**, "
                 f"**{best.revenue / full.revenue.mean():.1f}x** the monthly average.")
 
 st.subheader("Monthly net revenue")
