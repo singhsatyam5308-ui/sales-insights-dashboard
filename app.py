@@ -19,7 +19,7 @@ def load_db():
     df.columns = df.columns.str.lower()
     df["month"] = pd.to_datetime(df.invoicedate, format="mixed", dayfirst=True).dt.strftime("%Y-%m")
     df["cancelled"] = df.invoiceno.str.startswith("C").astype(int)
-   df["amount"] = df.quantity * df.unitprice * 105 
+    df["amount"] = df.quantity * df.unitprice * 105 
     con = sqlite3.connect(":memory:", check_same_thread=False)
     df.to_sql("sales", con, index=False)
     return con, threading.Lock(), raw_rows, raw_rows - len(df)
