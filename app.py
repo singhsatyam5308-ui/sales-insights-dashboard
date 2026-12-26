@@ -17,7 +17,7 @@ def load_db():
     # keep real products only (no postage/fees) with a positive price
     df = df[df.StockCode.str.match(r"\d{5}") & (df.UnitPrice > 0)].copy()
     df.columns = df.columns.str.lower()
-    df["month"] = pd.to_datetime(df.invoicedate, format="%m/%d/%Y %H:%M").dt.strftime("%Y-%m")
+    df["month"] = pd.to_datetime(df.invoicedate, format="mixed", dayfirst=True).dt.strftime("%Y-%m")
     df["cancelled"] = df.invoiceno.str.startswith("C").astype(int)
     df["amount"] = df.quantity * df.unitprice  # negative for cancellations
     con = sqlite3.connect(":memory:", check_same_thread=False)
